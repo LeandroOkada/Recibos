@@ -151,7 +151,7 @@
   <div class="card"><ul id="porCategoria" class="lista"></ul></div>
   <h2>Por loja</h2>
   <div class="card"><ul id="porLoja" class="lista"></ul></div>
-  <h2>Lançamentos</h2>
+  <h2>Histórico</h2>
   <div class="card"><ul id="listaRecibos" class="lista"></ul></div>
   <button id="btnCsv">Exportar para Excel</button>
   <p style="font-size:13px;color:var(--sub);margin:8px 4px 0">
@@ -254,7 +254,7 @@
       <button id="btnBackup" class="sec">Exportar</button>
       <label class="botao sec" for="arqBackup" style="background:var(--campo);color:var(--azul)">Importar</label>
     </div>
-    <input id="arqBackup" type="file" accept="application/json,.json" class="oculto">
+    <input id="arqBackup" type="file" accept="application/json,.json,text/plain,.txt" class="oculto">
   </div>
 </section>
 
@@ -1023,8 +1023,11 @@ function renderLojas() {
 function renderRecibos() {
   if (!$("filtroMes").value) $("filtroMes").value = hoje().slice(0, 7);
   const mes = $("filtroMes").value;
+  // Histórico: o mais novo no topo, o mais antigo no fundo
+  // (mesma data → o lançado por último aparece primeiro)
+  const ordem = new Map(itens.map((i, k) => [i, k]));
   const doMes = itens.filter(i => (i.data || "").startsWith(mes))
-                     .sort((a, b) => (b.data || "").localeCompare(a.data || ""));
+                     .sort((a, b) => (b.data || "").localeCompare(a.data || "") || ordem.get(b) - ordem.get(a));
   const soma = doMes.reduce((s, i) => s + i.total, 0);
   $("totalMes").textContent = iene(soma);
   $("qtdMes").textContent = doMes.length + (doMes.length === 1 ? " recibo" : " recibos");
