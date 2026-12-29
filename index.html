@@ -565,7 +565,7 @@ function reconhecerCodigo(codigoBruto, itens) {
 const LS = { lojas: "recibos.lojas.v1", itens: "recibos.itens.v1", cats: "recibos.categorias.v1" };
 // Categorias = linhas da planilha "Orçamento 2026", por grupo (o botão "Usar categorias da planilha" atualiza)
 const GRUPOS_PADRAO = [
-  ["Básico", ["Alimentação", "Aluguel", "Assistência Médica", "Estética", "Gás", "Higiene", "Luz", "Medicamentos", "Pet", "Saneamento", "Utensílios"]],
+  ["Básico", ["Alimentação", "Aluguel", "Assistência Médica", "Conserto", "Estética", "Gás", "Higiene", "Luz", "Medicamentos", "Pet", "Saneamento", "Utensílios"]],
   ["Carteira Digital", ["FX Pro", "Suica"]],
   ["Conforto", ["Aquecimento", "Automático/Restaurante", "Assinaturas", "Compra Online", "Estadia/Spa", "Lavanderia", "Serviços Online"]],
   ["Comunicação", ["Móvel UQ", "Provedora Au", "Telefônica NTT"]],
@@ -573,7 +573,7 @@ const GRUPOS_PADRAO = [
   ["Financiamento", ["SMBCモビット", "アコム", "プロミス", "ポケットマネー", "楽天", "7銀行カードロン"]],
   ["Receita", ["Salário", "Trade"]],
   ["Social", ["Eventos", "Presentes"]],
-  ["Transporte", ["Vale-Transporte", "Estacionamento"]],
+  ["Transporte", ["Estacionamento", "Manutenção", "Vale-Transporte"]],
   ["Pendências", ["Saúde", "Previdência", "Residência"]]
 ];
 const CATEGORIAS_PADRAO = GRUPOS_PADRAO.flatMap(([, cs]) => cs);
